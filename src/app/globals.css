@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* ── Command Center Theme ────────────────────────────────── */
+
+@theme {
+  --color-slate-950: #0a0e1a;
+  --color-slate-900: #0f1629;
+  --color-slate-800: #162032;
+  --color-slate-700: #1e2d4a;
+  --color-slate-600: #334868;
+  --color-slate-500: #4a6080;
+  --color-slate-400: #7a8fa8;
+  --color-slate-300: #a8b8cc;
+  --color-slate-200: #c8d4e2;
+  --color-slate-100: #e8ecf2;
+
+  --color-lime-500: #84cc16;
+  --color-lime-400: #a3e635;
+  --color-lime-300: #bef264;
+
+  --color-red-900: #450a0a;
+  --color-red-500: #ef4444;
+  --color-red-400: #f87171;
+  --color-red-300: #fca5a5;
+  --color-red-200: #fecaca;
+}
+
+/* ── Base ────────────────────────────────────────────────── */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(122, 143, 168, 0.3) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(122, 143, 168, 0.3);
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(122, 143, 168, 0.5);
+}
+
+::selection {
+  background: rgba(132, 204, 22, 0.3);
+  color: white;
+}
+
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+/* ── Chat prose styles ──────────────────────────────────── */
+
+.prose-chat p {
+  margin-bottom: 0.5rem;
+}
+
+.prose-chat p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-chat ul,
+.prose-chat ol {
+  margin-top: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose-chat code {
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.prose-chat pre {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Animations ─────────────────────────────────────────── */
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(132, 204, 22, 0);
+  }
+  50% {
+    box-shadow: 0 0 12px 2px rgba(132, 204, 22, 0.15);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 25%,
+    rgba(132, 204, 22, 0.05) 50%,
+    transparent 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
